@@ -1,0 +1,37 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model ClothingItem {
+  id              String   @id @default(cuid())
+  name            String
+  category        Category
+  colorHex        String   // e.g., "#2C3E50"
+  warmthLevel     Int      // 1-5 (1=light, 5=heavy)
+  waterResistant  Boolean  @default(false)
+  fabric          String   // e.g., "wool", "cotton", "leather"
+  moodTags        String[] // e.g., ["gothic", "minimalist"]
+  imageUrl        String
+  price           Float
+  brand           String
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  @@index([category])
+}
+
+enum Category {
+  TOP
+  BOTTOM
+  OUTERWEAR
+  FOOTWEAR
+  ACCESSORY
+}

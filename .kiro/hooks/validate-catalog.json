@@ -1,0 +1,14 @@
+{
+  "version": "1.0",
+  "hook": {
+    "name": "validate-catalog",
+    "trigger": {
+      "type": "file_save",
+      "pattern": "prisma/seed.ts"
+    },
+    "action": {
+      "type": "prompt",
+      "content": "VALIDATION RULES FOR SEED DATA:\n\n1. Every `colorHex` value must match the regex pattern /^#[0-9A-Fa-f]{6}$/\n2. Each category (TOP, BOTTOM, OUTERWEAR, FOOTWEAR, ACCESSORY) must have at least 5 items\n3. All `warmthLevel` values must be integers between 1-5\n4. All `moodTags` arrays must contain at least one tag\n\nPlease verify that the saved seed.ts file complies with all validation rules. If any violations are found, report them immediately."
+    }
+  }
+}
