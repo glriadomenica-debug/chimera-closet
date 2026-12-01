@@ -1,10 +1,8 @@
-# ChimeraCloset 🧵⚡
+**ChimeraCloset 🧵⚡**
 
-> **Frankenstein-inspired AI Outfit Generator**
->
-> Stitching together fashion items using weather science, color theory, and mood psychology.
->
-> Built for the **Kiroween 2026 Hackathon** using Kiro's Spec-Driven Development workflow.
+*A Frankenstein-inspired, weather-aware outfit recommendation system for the Kiroween 2026 Hackathon.*
+
+Combining real-time weather data, color theory, warmth calculations, and mood-based styling rules to create outfit recommendations.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
 [![Next.js](https://img.shields.io/badge/Next.js-15-black)](https://nextjs.org/)
