@@ -1,7 +1,10 @@
 # ChimeraCloset 🧵⚡
 
-> **Frankenstein-inspired AI outfit generator** for Kiroween 2026 Hackathon  
-> Stitching together fashion items using weather science, color theory, and mood psychology
+> **Frankenstein-inspired AI Outfit Generator**
+>
+> Stitching together fashion items using weather science, color theory, and mood psychology.
+>
+> Built for the **Kiroween 2026 Hackathon** using Kiro's Spec-Driven Development workflow.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
 [![Next.js](https://img.shields.io/badge/Next.js-15-black)](https://nextjs.org/)
@@ -12,38 +15,97 @@
 
 ## 📖 Table of Contents
 
-- [Overview](#overview)
-- [Architecture](#architecture)
-- [How Kiro Was Used](#how-kiro-was-used)
-- [Setup Instructions](#setup-instructions)
-- [Fashion Science](#fashion-science)
-- [API Documentation](#api-documentation)
-- [Testing](#testing)
-- [Contributing](#contributing)
-- [License](#license)
+1. [Overview](#-overview)
+2. [Key Features](#-key-features)
+3. [Live Demo](#-live-demo)
+4. [Technology Stack](#-technology-stack)
+5. [Architecture](#-architecture)
+6. [How Kiro Was Used](#-how-kiro-was-used)
+7. [Fashion Science](#-fashion-science)
+8. [Getting Started](#-getting-started)
+9. [API Documentation](#-api-documentation)
+10. [Testing](#-testing)
+11. [Project Structure](#-project-structure)
+12. [Contributing](#-contributing)
+13. [License](#-license)
+14. [Acknowledgments](#-acknowledgments)
 
 ---
 
-## Overview
+## 📖 Overview
 
-ChimeraCloset is a **weather-aware, mood-driven outfit generator** that "stitches together" clothing items from a PostgreSQL catalog based on:
+ChimeraCloset is a **weather-aware, mood-driven outfit generator** that stitches together clothing items from a PostgreSQL catalog to create outfits tailored to environmental conditions and personal style.
 
-1. **Live Weather Data** (temperature, precipitation, humidity, wind)
-2. **User Mood** (Melancholic Gothic, Energetic Street, Minimalist Calm, Dark Romantic)
-3. **Fashion Science** (HSL color harmony, CLO warmth index, fabric properties)
+Inspired by Frankenstein's monster, the application combines individual clothing pieces into a cohesive outfit using a combination of fashion rules, deterministic scoring algorithms, and real-time weather data.
+
+### How It Works
+
+ChimeraCloset considers three main factors:
+
+1. **Live weather data** — temperature, precipitation, humidity, and wind.
+2. **User mood** — Melancholic Gothic, Energetic Street, Minimalist Calm, or Dark Romantic.
+3. **Fashion science** — HSL color harmony, clothing warmth levels, and fabric properties.
+
+The goal is to transform outfit selection from a purely subjective process into a structured, explainable recommendation system.
 
 ### Key Features
 
-- 🌦️ **Real-time weather integration** via Open-Meteo API (no API key required)
-- 🎨 **Deterministic color harmony scoring** using HSL color theory
-- 🔥 **CLO warmth index mapping** for temperature-appropriate layering
-- 🔒 **Item locking & re-rolling** to iterate toward your perfect outfit
-- 📊 **Property-Based Testing** with 1,000+ randomized test cases
-- 🎯 **Kiro Spec-Driven Development** workflow from start to finish
+- 🌦️ **Real-Time Weather Integration:** Uses the Open-Meteo API without requiring an API key.
+- 🎨 **Color Harmony Scoring:** Evaluates color relationships using HSL color theory.
+- 🔥 **Weather-Aware Layering:** Uses a CLO-inspired warmth index to guide clothing selection.
+- 🖤 **Mood-Based Styling:** Supports four distinct mood palettes.
+- 🔒 **Item Locking:** Keeps selected clothing items fixed while generating alternative combinations.
+- 🔄 **Outfit Re-rolling:** Explores alternative combinations while respecting locked items.
+- 📊 **Property-Based Testing:** Uses `fast-check` to test outfit-generation invariants with randomized inputs.
+- 📋 **Kiro Spec-Driven Development:** Uses steering documents, specifications, and agent hooks to guide implementation.
+
+### Clothing Catalog
+
+The application includes 45 sample clothing items across five categories.
+
+| Category | Sample Items |
+|---|---:|
+| Tops | 9 |
+| Bottoms | 9 |
+| Outerwear | 9 |
+| Footwear | 9 |
+| Accessories | 9 |
+| **Total** | **45** |
 
 ---
 
-## Architecture
+## 🚀 Live Demo
+
+**Application:** https://chimera-closet.vercel.app/
+
+The application is deployed on Vercel and uses a PostgreSQL database hosted on Aiven.
+
+> **Note:** The deployed application should be tested before judging or demonstration to ensure the catalog and outfit-generation features are working correctly.
+
+---
+
+## 🛠️ Technology Stack
+
+| Layer | Technology | Purpose |
+|---|---|---|
+| Framework | Next.js 15 App Router | Web application and API route handlers |
+| Language | TypeScript 5.7 | Type-safe application development |
+| Styling | Tailwind CSS 3.4 | Responsive interface and styling |
+| Database | PostgreSQL 14+ | Clothing catalog storage |
+| ORM | Prisma 6.2 | Database schema, queries, and client generation |
+| Validation | Zod 3.24 | Request and data validation |
+| Testing | Vitest 3.0 | Automated test execution |
+| Property-Based Testing | fast-check 3.24 | Randomized testing of algorithmic invariants |
+| Weather API | Open-Meteo | Weather data without an API key |
+| AI-Assisted Development | Kiro | Spec-driven planning, implementation guidance, and development workflows |
+| Deployment | Vercel | Hosting for the Next.js application |
+| Database Hosting | Aiven | Managed PostgreSQL service |
+
+---
+
+## 🏗️ Architecture
+
+ChimeraCloset separates the user interface, application logic, database access, and external weather service.
 
 ```mermaid
 graph TD
@@ -56,272 +118,288 @@ graph TD
     D --> G[Weather Service]
     G --> H[Open-Meteo API]
     D --> I[Color Harmony Module]
-    
+
     style A fill:#dc2626,stroke:#fff,color:#fff
     style D fill:#0a0a0a,stroke:#dc2626,stroke-width:3px,color:#fff
     style F fill:#336791,color:#fff
     style H fill:#34D399,color:#000
 ```
 
-### Tech Stack
+### Core Components
 
-| Layer | Technology |
-|-------|-----------|
-| **Framework** | Next.js 15 (App Router) |
-| **Language** | TypeScript 5.7 (strict mode) |
-| **Styling** | Tailwind CSS 3.4 |
-| **Database** | PostgreSQL 14+ |
-| **ORM** | Prisma 6.2 |
-| **Validation** | Zod 3.24 |
-| **Testing** | Vitest 3.0 + fast-check 3.24 |
-| **Weather API** | Open-Meteo (free, no key) |
+- **Next.js frontend:** Provides the user interface for selecting moods and generating outfits.
+- **API route handlers:** Handle catalog retrieval and outfit-generation requests.
+- **Chimera Engine:** Combines clothing properties, weather conditions, and mood preferences.
+- **Prisma ORM:** Provides type-safe access to the PostgreSQL database.
+- **Weather service:** Retrieves current weather information through Open-Meteo.
+- **Color harmony module:** Calculates deterministic color compatibility scores.
 
 ---
 
-## How Kiro Was Used
+## ⚡ How Kiro Was Used
 
-ChimeraCloset strictly followed **Kiro's Spec-Driven Development (SDD)** workflow, leveraging three core Kiro features:
+ChimeraCloset followed **Kiro's Spec-Driven Development (SDD)** workflow, using steering documents, specifications, and an agent hook to guide development.
 
-### 1. 📋 Steering Documents (`/.kiro/steering/`)
+### 1. Steering Documents
 
-Steering docs enforce project-wide constraints and design principles **before** writing code:
+Location: `.kiro/steering/`
+
+Steering documents define project-wide constraints and design principles before implementation.
 
 #### `tech-stack.md`
-- **Enforced**: Next.js App Router, TypeScript strict mode, Prisma ORM, Zod validation
-- **Prohibited**: Pages Router, inline styles, direct SQL queries
-- **Impact**: Prevented architectural drift and ensured consistency across 20+ files
+
+- Enforces Next.js App Router, TypeScript strict mode, Prisma ORM, and Zod validation.
+- Prohibits the Pages Router, inline styles, and direct SQL queries.
+- Helps maintain architectural consistency across the codebase.
 
 #### `fashion-rules.md`
-- **Color Theory Rules**: Max 3 dominant colors, HSL distance formulas, complementary/analogous scoring
-- **Weather Logic**: CLO warmth index thresholds (< 18°C = outerwear required, > 28°C = no heavy items)
-- **Mood Palettes**: Deterministic tag mappings for 4 moods
-- **Impact**: Turned subjective fashion choices into testable, reproducible algorithms
+
+- Defines color theory rules, including dominant-color limits and HSL distance calculations.
+- Specifies warmth thresholds and weather-aware clothing rules.
+- Maps mood preferences to deterministic tags and color palettes.
+- Makes fashion recommendations more consistent and testable.
 
 #### `ui-editorial.md`
-- **Visual Language**: Obsidian backgrounds, crimson accents, haunting editorial aesthetic
-- **Interaction Patterns**: Lock toggles, re-roll buttons, color swatch tooltips
-- **Accessibility**: WCAG AA contrast ratios, keyboard navigation, ARIA labels
-- **Impact**: Created a cohesive design system without ad-hoc styling decisions
 
-**Result**: All implementation code adhered to steering constraints, with zero refactoring needed for inconsistencies.
+- Defines an editorial visual language using obsidian backgrounds and crimson accents.
+- Specifies interactions such as item locking, re-rolling, and color-swatch tooltips.
+- Establishes accessibility requirements, including contrast, keyboard navigation, and ARIA labels.
 
----
+**Purpose:** Steering documents help maintain consistent technical decisions, fashion rules, and interface behavior throughout development.
 
-### 2. 📐 Specification Folder (`/.kiro/specs/outfit-chimera-engine/`)
+### 2. Specification-Driven Development
 
-The spec folder defined **what to build** before **how to build it**:
+Location: `.kiro/specs/outfit-chimera-engine/`
+
+The specification folder defines what the application should do before implementation details are finalized.
 
 #### `requirements.md`
-- **User Stories**: 6 EARS-formatted stories covering weather lookup, mood selection, outfit generation, item locking, rationale explanations, and catalog management
-- **Acceptance Criteria**: Testable conditions (e.g., "WHEN user clicks 'Generate Outfit' THEN system returns exactly 1 item from TOP, BOTTOM, FOOTWEAR")
-- **Non-Functional Requirements**: Performance (< 2s), reliability (graceful API failures), security (Zod validation)
+
+- Defines six user stories using EARS-style requirements.
+- Covers weather lookup, mood selection, outfit generation, item locking, recommendation explanations, and catalog management.
+- Establishes acceptance criteria for expected behavior.
+- Includes performance, reliability, and validation requirements.
 
 #### `design.md`
-- **Database Schema**: Prisma model with `ClothingItem` and `Category` enum
-- **Algorithm Specs**: 
-  - HSL color harmony formula (complementary = 150-210° hue delta → 0.95 score)
-  - Warmth delta formula (penalty = 0.15 per unit mismatch)
-  - Mood alignment scoring (intersection of item tags ∩ mood palette tags)
-- **API Contracts**: Request/response schemas for `/api/outfit/generate` and `/api/catalog`
-- **Property-Based Testing Invariants**: 8 invariants (e.g., "OUTERWEAR required when temp < 18°C OR raining")
+
+Defines the architecture, database model, scoring algorithms, API contracts, and testing invariants.
+
+Examples include:
+
+- HSL color harmony scoring.
+- Warmth mismatch penalties.
+- Mood alignment scoring.
+- API request and response structures.
+- Weather-dependent clothing requirements.
 
 #### `tasks.md`
-- **Sequential Checklist**: 60+ granular tasks grouped into 17 phases
-- **Verification Steps**: "Run tests after Phase 6", "Test offline fallback in Phase 15"
-- **Dependencies**: Clear ordering (e.g., "Phase 2 → Phase 3: seed.ts requires schema.prisma")
 
-**Result**: Implementation followed the spec linearly, with minimal backtracking. PBT tests passed on first run because invariants were defined upfront.
+- Organizes implementation into 17 phases.
+- Includes more than 60 granular development tasks.
+- Defines dependencies between implementation steps.
+- Includes verification tasks for testing and offline fallback behavior.
 
----
+**Purpose:** The specification workflow provides an organized implementation plan and connects requirements to design decisions and development tasks.
 
-### 3. 🪝 Kiro Agent Hook (`/.kiro/hooks/validate-catalog.json`)
+### 3. Kiro Agent Hook
 
-Agent hooks automate quality checks **during development**:
+Location: `.kiro/hooks/validate-catalog.json`
 
-#### `validate-catalog.json`
-- **Trigger**: File save event on `prisma/seed.ts`
-- **Validation Rules**:
-  1. All `colorHex` values match `/^#[0-9A-Fa-f]{6}$/` regex
-  2. Each category (TOP, BOTTOM, OUTERWEAR, FOOTWEAR, ACCESSORY) has ≥ 5 items
-  3. All `warmthLevel` values are integers 1-5
-  4. All `moodTags` arrays contain ≥ 1 tag
-- **Action**: Kiro agent reports violations immediately in the IDE
+The `validate-catalog.json` hook is designed to validate the clothing seed data when `prisma/seed.ts` is saved.
 
-**Result**: Caught 2 invalid hex codes (`#FFF` → `#FFFFFF`) and 1 missing category (initially only 4 ACCESSORY items) **before** database seeding, preventing runtime errors.
+Its validation rules include:
 
----
+1. All `colorHex` values match the six-digit hexadecimal color format: `/^#[0-9A-Fa-f]{6}$/`.
+2. Every clothing category contains at least five items.
+3. All `warmthLevel` values are integers between 1 and 5.
+4. Every `moodTags` array contains at least one tag.
 
-### 4. 🧪 Property-Based Testing with Kiro's Design Guidance
+The intended action is to report validation violations during development, before invalid clothing data reaches the database.
 
-Kiro's `design.md` defined **8 PBT invariants** that became `fast-check` test suites:
+**Purpose:** Automated validation helps catch inconsistent catalog data early and supports reliable outfit generation.
 
-| Invariant | Test Runs | Coverage |
-|-----------|-----------|----------|
-| Mandatory categories (TOP, BOTTOM, FOOTWEAR) always present | 1,000 | -5°C to 45°C, all conditions, all moods |
-| OUTERWEAR required when temp < 18°C or raining | 1,000 | Cold temps + all weather combos |
-| No `warmthLevel >= 4` when temp > 28°C | 1,000 | Hot weather (29-45°C) |
-| Locked items respected | 500 | 1-3 locked items per outfit |
-| Water-resistant footwear in rain/snow | 500 | Wet conditions |
-| Valid rationale text generated | 500 | All weather/mood combos |
-| Score ranges within 0-1 | 1,000 | All inputs |
-| Color harmony calculation deterministic | 500 | Random hex arrays |
+### 4. Property-Based Testing
 
-**Total**: **5,500+ test cases** executed in < 10 seconds, verifying edge cases impossible to catch with manual unit tests.
+Kiro's design specifications define eight invariants that are tested using `fast-check`.
 
----
+| Invariant | Test Runs |
+|---|---:|
+| Required TOP, BOTTOM, and FOOTWEAR categories are present | 1,000 |
+| OUTERWEAR is required below 18°C or when raining | 1,000 |
+| No `warmthLevel >= 4` items above 28°C | 1,000 |
+| Locked items remain unchanged | 500 |
+| Water-resistant footwear is selected in rain or snow | 500 |
+| Valid recommendation rationale is generated | 500 |
+| Scores remain within the 0–1 range | 1,000 |
+| Color harmony calculations are deterministic | 500 |
+| **Total planned test runs** | **6,000** |
 
-## Setup Instructions
+The project notes describe more than 5,500 randomized test cases. Actual totals depend on the configured runs in the test suite.
 
-### Prerequisites
-
-- **Node.js** 18.17+ ([download](https://nodejs.org/))
-- **PostgreSQL** 14+ ([download](https://www.postgresql.org/download/))
-- **Git** ([download](https://git-scm.com/))
-
-### Installation
-
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/your-username/chimera-closet.git
-   cd chimera-closet
-   ```
-
-2. **Install dependencies**
-   ```bash
-   npm install
-   ```
-
-3. **Set up PostgreSQL database**
-   ```bash
-   # Create a database named 'chimera_closet'
-   createdb chimera_closet
-   ```
-
-4. **Configure environment variables**
-   ```bash
-   cp .env.example .env
-   # Edit .env and set DATABASE_URL:
-   # DATABASE_URL="postgresql://username:password@localhost:5432/chimera_closet?schema=public"
-   ```
-
-5. **Run database migrations**
-   ```bash
-   npm run db:push
-   ```
-
-6. **Seed the database**
-   ```bash
-   npm run db:seed
-   ```
-   This adds 45 diverse fashion items (9 per category).
-
-7. **Start development server**
-   ```bash
-   npm run dev
-   ```
-   Open [http://localhost:3000](http://localhost:3000) in your browser.
+**Purpose:** Property-based testing explores combinations of temperatures, weather conditions, moods, and locked items that may be difficult to cover through manual testing alone.
 
 ---
 
-## Fashion Science
+## 🧵 Fashion Science
 
-### Color Harmony Scoring (HSL)
+ChimeraCloset combines color theory, clothing warmth, and mood preferences into a structured outfit-generation process.
 
-ChimeraCloset uses **HSL color space** to quantify outfit harmony:
+### 1. Color Harmony Scoring
+
+The color harmony module uses HSL color space to evaluate relationships between clothing colors.
+
+The algorithm:
+
+1. Converts hexadecimal colors to HSL.
+2. Identifies neutral colors using lightness and saturation.
+3. Calculates hue differences between non-neutral colors.
+4. Assigns scores based on the relationship between colors.
+
+| Color Relationship | Hue Difference | Example Score |
+|---|---:|---:|
+| Complementary | 150°–210° | 0.95 |
+| Analogous | 15°–45° | 0.90 |
+| Triadic | 105°–135° | 0.80–0.85 |
+| Clashing | Other relationships | 0.40–0.60 |
+
+The implementation uses deterministic scoring rules so the same color inputs produce consistent results.
+
+### 2. CLO-Inspired Warmth Index
+
+CLO is a measure of clothing insulation. ChimeraCloset uses a simplified warmth index to guide outfit layering based on temperature.
+
+| Temperature | Target Warmth | Clothing Guidance |
+|---|---:|---|
+| Below 10°C | 5 — Heavy | Outerwear and high-warmth items |
+| 10–18°C | 4 — Moderate | Outerwear recommended |
+| 18–24°C | 3 — Light | Breathable layers |
+| 24–28°C | 2 — Minimal | Lightweight tops |
+| Above 28°C | 1 — Ultra-light | Avoid items with warmth level 4 or higher |
+
+The warmth-match score is calculated using:
 
 ```typescript
-function colorHarmonyScore(hexColors: string[]): number {
-  // 1. Convert hex to HSL (hue: 0-360°, saturation: 0-100%, lightness: 0-100%)
-  // 2. Identify neutrals (lightness < 20% or > 80%, saturation < 15%)
-  // 3. Calculate hue deltas between vibrant colors
-  // 4. Score relationships:
-  //    - Complementary (150-210°): 0.95
-  //    - Analogous (15-45°): 0.90
-  //    - Triadic (105-135°): 0.80-0.85
-  //    - Clashing: 0.40-0.60
-}
+warmthMatch = Math.max(
+  0,
+  1 - Math.abs(targetWarmth - outfitWarmth) * 0.15
+);
 ```
 
-**Example**: Black blazer (#000000, neutral) + burgundy sweater (#7C2E3D, 348° hue) + forest green skirt (#228B22, 120° hue) → 228° hue delta → **Complementary → 0.95 score**
+This produces a score between 0 and 1, with higher scores representing a closer match to the target warmth.
 
----
+### 3. Mood-Based Styling
 
-### CLO Warmth Index
-
-**CLO** (Clothing Insulation) measures thermal resistance. ChimeraCloset maps:
-
-| Temperature | Target Warmth | Required Items |
-|-------------|---------------|----------------|
-| < 10°C | 5 (heavy) | Outerwear + high warmthLevel items |
-| 10-18°C | 4 (moderate) | Outerwear recommended |
-| 18-24°C | 3 (light) | Breathable layers |
-| 24-28°C | 2 (minimal) | Single-layer tops |
-| > 28°C | 1 (ultra-light) | No warmthLevel >= 4 items allowed |
-
-**Scoring**: `warmthMatch = max(0, 1 - |targetWarmth - outfitWarmth| * 0.15)`
-
----
-
-### Mood Palettes
-
-Each mood maps to specific tags and color preferences:
+Each supported mood maps to specific tags and color preferences.
 
 | Mood | Tags | Color Preferences |
-|------|------|-------------------|
+|---|---|---|
 | **Melancholic Gothic** | gothic, dark, moody, oversized | Black, burgundy, charcoal, midnight purple |
-| **Energetic Street** | streetwear, bold, neon, sporty | Neon accents, primaries, white |
+| **Energetic Street** | streetwear, bold, neon, sporty | Neon accents, primary colors, white |
 | **Minimalist Calm** | minimalist, neutral, clean, tailored | Cream, oat, soft gray, pastels |
 | **Dark Romantic** | romantic, luxe, structured, vintage | Deep wine, forest green, black, rose gold |
 
----
+### 4. Combined Recommendation Scoring
 
-## API Documentation
+The outfit-generation engine considers multiple dimensions of compatibility:
 
-### POST `/api/outfit/generate`
+- **Color harmony:** How well the selected clothing colors work together.
+- **Warmth match:** How closely the outfit matches the target warmth for the weather.
+- **Mood alignment:** How closely clothing tags align with the selected mood.
+- **Weather suitability:** Whether clothing properties are appropriate for temperature and precipitation.
 
-Generate a weather-appropriate outfit.
-
-**Request Body:**
-```json
-{
-  "city": "Tokyo",
-  "mood": "Melancholic Gothic",
-  "lockedItemIds": ["clx123abc"]
-}
-```
-
-**Response (200):**
-```json
-{
-  "weather": {
-    "city": "Tokyo, Japan",
-    "tempC": 22,
-    "condition": "clear",
-    "humidity": 65,
-    "windKmh": 12
-  },
-  "outfit": {
-    "TOP": { "id": "...", "name": "Burgundy Turtleneck", "colorHex": "#7C2E3D", ... },
-    "BOTTOM": { "id": "...", "name": "Black Trousers", ... },
-    "FOOTWEAR": { "id": "...", "name": "Leather Boots", ... },
-    "OUTERWEAR": { "id": "...", "name": "Charcoal Trench", ... }
-  },
-  "scores": {
-    "colorHarmony": 0.92,
-    "warmthMatch": 0.88,
-    "moodAlignment": 0.85
-  },
-  "rationale": "The charcoal trench coat creates a harmonious color palette..."
-}
-```
+The resulting recommendation includes an explanation of the selected outfit.
 
 ---
 
-### GET `/api/catalog`
+## 🚀 Getting Started
 
-Fetch all clothing items.
+### Prerequisites
 
-**Response (200):**
+Install the following tools before running the project locally:
+
+- [Node.js 18.17 or later](https://nodejs.org/)
+- [PostgreSQL 14 or later](https://www.postgresql.org/download/)
+- [Git](https://git-scm.com/)
+
+### 1. Clone the Repository
+
+Replace the repository URL with the actual GitHub repository URL.
+
+```bash
+git clone https://github.com/your-username/chimera-closet.git
+cd chimera-closet
+```
+
+### 2. Install Dependencies
+
+```bash
+npm install
+```
+
+### 3. Configure PostgreSQL
+
+Create a PostgreSQL database for the project:
+
+```bash
+createdb chimera_closet
+```
+
+Alternatively, use an existing PostgreSQL service such as Aiven.
+
+### 4. Configure Environment Variables
+
+Copy the example environment file:
+
+```bash
+cp .env.example .env
+```
+
+Configure `DATABASE_URL` in `.env` to point to your PostgreSQL database.
+
+For a local database:
+
+```env
+DATABASE_URL="postgresql://username:password@localhost:5432/chimera_closet?schema=public"
+```
+
+For a hosted database, use the connection URL supplied by your database provider. Keep credentials private and do not commit `.env` to version control.
+
+### 5. Synchronize the Database Schema
+
+```bash
+npm run db:push
+```
+
+This synchronizes the database schema with `prisma/schema.prisma`.
+
+### 6. Seed the Clothing Catalog
+
+```bash
+npm run db:seed
+```
+
+This inserts 45 sample clothing items, with nine items in each of the five categories.
+
+**Warning:** The current seed script deletes existing `ClothingItem` records before inserting the sample data. Run it only against the intended development database.
+
+### 7. Start the Development Server
+
+```bash
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+---
+
+## 🔌 API Documentation
+
+### `GET /api/catalog`
+
+Retrieves the clothing catalog.
+
+**Example response:**
+
 ```json
 {
   "items": [
@@ -342,20 +420,91 @@ Fetch all clothing items.
 }
 ```
 
+The example illustrates the response structure; the actual catalog contains the seeded clothing records.
+
+### `POST /api/outfit/generate`
+
+Generates a weather-aware outfit based on the requested city, mood, and locked clothing items.
+
+**Example request:**
+
+```json
+{
+  "city": "Tokyo",
+  "mood": "Melancholic Gothic",
+  "lockedItemIds": ["clx123abc"]
+}
+```
+
+**Example response:**
+
+```json
+{
+  "weather": {
+    "city": "Tokyo, Japan",
+    "tempC": 22,
+    "condition": "clear",
+    "humidity": 65,
+    "windKmh": 12
+  },
+  "outfit": {
+    "TOP": {
+      "id": "...",
+      "name": "Burgundy Turtleneck",
+      "colorHex": "#7C2E3D"
+    },
+    "BOTTOM": {
+      "id": "...",
+      "name": "Black Trousers"
+    },
+    "FOOTWEAR": {
+      "id": "...",
+      "name": "Leather Boots"
+    },
+    "OUTERWEAR": {
+      "id": "...",
+      "name": "Charcoal Trench"
+    }
+  },
+  "scores": {
+    "colorHarmony": 0.92,
+    "warmthMatch": 0.88,
+    "moodAlignment": 0.85
+  },
+  "rationale": "The charcoal trench coat creates a harmonious color palette..."
+}
+```
+
+These are illustrative examples of the response structure, not guaranteed live API results. The returned outfit depends on the actual catalog, weather data, and algorithm output.
+
 ---
 
-## Testing
+## 🧪 Testing
 
-### Property-Based Tests
+### Automated Tests
 
-Run 5,500+ randomized test cases:
+Run the test suite with:
 
 ```bash
 npm test
 ```
 
-**Sample Output:**
-```
+The project uses Vitest and `fast-check` to test the outfit-generation engine and its invariants.
+
+The documented test suite covers:
+
+- Required clothing categories.
+- Weather-dependent outerwear.
+- Warmth restrictions in hot weather.
+- Locked-item preservation.
+- Water-resistant footwear selection.
+- Recommendation rationale generation.
+- Valid score ranges.
+- Deterministic color harmony calculations.
+
+The following is the sample output documented for the project:
+
+```text
 ✓ src/lib/__tests__/chimera-engine.pbt.test.ts (8)
   ✓ Chimera Engine Property-Based Tests (8)
     ✓ always includes TOP, BOTTOM, and FOOTWEAR (1000 runs)
@@ -367,117 +516,168 @@ npm test
     ✓ returns valid score ranges (0-1) (1000 runs)
 
 Test Files  1 passed (1)
-     Tests  8 passed (8)
-  Duration  9.42s
+Tests       8 passed (8)
+Duration    9.42s
 ```
 
----
+This is a documented example. Run the tests to verify the current codebase and obtain fresh results.
 
 ### Manual Testing Checklist
 
-- [ ] Generate outfit for Tokyo (clear, 22°C)
-- [ ] Generate outfit for London (rain, 12°C) → Verify OUTERWEAR + water-resistant items
-- [ ] Generate outfit for Dubai (clear, 38°C) → Verify no warmthLevel >= 4 items
-- [ ] Lock TOP item, re-roll → Verify TOP stays locked
-- [ ] Lock all 5 items → Verify "Re-roll" button is disabled
-- [ ] Add new item via catalog modal → Verify appears in next generation
-- [ ] Test offline → Verify fallback weather activates
+Use the following scenarios to verify the application's behavior:
+
+- [ ] Generate an outfit for Tokyo in clear weather at 22°C.
+- [ ] Generate an outfit for London in rain at 12°C and check for appropriate outerwear.
+- [ ] Generate an outfit for Dubai in clear weather at 38°C and check that heavy items are excluded.
+- [ ] Lock a TOP item and re-roll the outfit to verify that the locked item stays unchanged.
+- [ ] Lock all five clothing categories and verify that re-rolling is disabled if this is the intended behavior.
+- [ ] Add a clothing item through the catalog interface and check whether it becomes available for generation.
+- [ ] Test the documented offline weather fallback.
 
 ---
 
-## Project Structure
+## 📁 Project Structure
 
-```
+```text
 chimera-closet/
 ├── .kiro/
 │   ├── hooks/
-│   │   └── validate-catalog.json         # Agent hook for seed validation
+│   │   └── validate-catalog.json
 │   ├── specs/
 │   │   └── outfit-chimera-engine/
-│   │       ├── requirements.md           # EARS user stories
-│   │       ├── design.md                 # Architecture & algorithms
-│   │       └── tasks.md                  # 60+ implementation tasks
+│   │       ├── requirements.md
+│   │       ├── design.md
+│   │       └── tasks.md
 │   └── steering/
-│       ├── tech-stack.md                 # Enforced tech choices
-│       ├── fashion-rules.md              # Color theory & warmth rules
-│       └── ui-editorial.md               # Design system constraints
+│       ├── tech-stack.md
+│       ├── fashion-rules.md
+│       └── ui-editorial.md
 ├── prisma/
-│   ├── schema.prisma                     # Database schema
-│   └── seed.ts                           # 45-item fashion catalog
+│   ├── schema.prisma
+│   └── seed.ts
 ├── src/
 │   ├── app/
 │   │   ├── actions/
-│   │   │   └── catalog.ts                # Server Action for adding items
+│   │   │   └── catalog.ts
 │   │   ├── api/
-│   │   │   ├── catalog/route.ts          # GET /api/catalog
-│   │   │   └── outfit/generate/route.ts  # POST /api/outfit/generate
-│   │   ├── layout.tsx                    # Root layout (fonts, metadata)
-│   │   ├── page.tsx                      # Home page (setup instructions)
-│   │   └── globals.css                   # Tailwind directives
+│   │   │   ├── catalog/
+│   │   │   │   └── route.ts
+│   │   │   └── outfit/
+│   │   │       └── generate/
+│   │   │           └── route.ts
+│   │   ├── layout.tsx
+│   │   ├── page.tsx
+│   │   └── globals.css
 │   └── lib/
-│       ├── chimera-engine.ts             # Core outfit generation algorithm
-│       ├── color-harmony.ts              # HSL color scoring
-│       ├── weather.ts                    # Open-Meteo API integration
-│       ├── validations.ts                # Zod schemas
-│       ├── prisma.ts                     # Prisma client singleton
-│       ├── types.ts                      # Shared TypeScript interfaces
+│       ├── chimera-engine.ts
+│       ├── color-harmony.ts
+│       ├── weather.ts
+│       ├── validations.ts
+│       ├── prisma.ts
+│       ├── types.ts
 │       └── __tests__/
-│           └── chimera-engine.pbt.test.ts # 5,500+ property-based tests
-├── .env.example                          # Environment variable template
-├── .gitignore                            # Excludes node_modules, .env, .next
-├── LICENSE                               # MIT license
-├── README.md                             # This file
-├── package.json                          # Dependencies & scripts
-├── tsconfig.json                         # TypeScript config (strict mode)
-├── tailwind.config.ts                    # Custom colors & fonts
-├── vitest.config.ts                      # Vitest + fast-check setup
-└── next.config.ts                        # Next.js configuration
+│           └── chimera-engine.pbt.test.ts
+├── .env.example
+├── .gitignore
+├── LICENSE
+├── README.md
+├── package.json
+├── tsconfig.json
+├── tailwind.config.ts
+├── vitest.config.ts
+└── next.config.ts
 ```
 
----
+### Important Directories
 
-## Contributing
-
-ChimeraCloset is a hackathon submission and not actively maintained. However, if you'd like to extend it:
-
-1. **Fork the repository**
-2. **Create a feature branch** (`git checkout -b feature/interactive-outfit-grid`)
-3. **Follow Kiro SDD workflow**:
-   - Update steering docs if adding new constraints
-   - Write specs in `/.kiro/specs/` before coding
-   - Add PBT tests for new algorithms
-4. **Run tests** (`npm test`)
-5. **Build successfully** (`npm run build`)
-6. **Submit a pull request**
+- `.kiro/steering/` — project-wide development constraints and design principles.
+- `.kiro/specs/` — requirements, design decisions, and implementation tasks.
+- `.kiro/hooks/` — automated development validation.
+- `prisma/` — database schema and sample data.
+- `src/app/api/` — application API endpoints.
+- `src/lib/` — outfit-generation logic, weather integration, validation, and shared utilities.
+- `src/lib/__tests__/` — automated property-based tests.
 
 ---
 
-## License
+## 🤝 Contributing
 
-MIT License - see [LICENSE](./LICENSE) for details.
+ChimeraCloset is a hackathon project. Developers interested in extending it can use the following workflow.
+
+### 1. Fork the Repository
+
+Create your own fork of the project.
+
+### 2. Create a Feature Branch
+
+```bash
+git checkout -b feature/interactive-outfit-grid
+```
+
+### 3. Follow the Kiro SDD Workflow
+
+- Update steering documents when introducing new project-wide constraints.
+- Write or update specifications in `.kiro/specs/` before implementation.
+- Add property-based tests for new algorithmic behavior where appropriate.
+
+### 4. Run the Tests
+
+```bash
+npm test
+```
+
+### 5. Verify the Build
+
+```bash
+npm run build
+```
+
+### 6. Submit a Pull Request
+
+Describe your changes and include relevant test results.
 
 ---
 
-## Acknowledgments
+## 📄 License
 
-- **Kiroween 2026 Hackathon** for inspiring this project
-- **Open-Meteo API** for free, no-auth weather data
-- **fast-check** library for property-based testing
-- **Prisma Team** for the delightful ORM experience
-- **Next.js Team** for the App Router architecture
+ChimeraCloset is released under the **MIT License**. See [LICENSE](./LICENSE) for the full license text.
 
 ---
 
-## Screenshots
+## 🙌 Acknowledgments
 
-*(To be added after UI implementation)*
+- **Kiroween 2026 Hackathon** — for inspiring the project.
+- **Kiro** — for AI-assisted development and the Spec-Driven Development workflow.
+- **Open-Meteo API** — for free weather data without an API key.
+- **fast-check** — for property-based testing.
+- **Prisma** — for database access and ORM tooling.
+- **Next.js** — for the App Router framework.
 
 ---
 
-**Built with Kiro's Spec-Driven Development workflow** ⚡  
-**Category**: Frankenstein  
-**Team**: ChimeraCloset  
-**Year**: 2026
-#   c h i m e r a - c l o s e t 
- 
- 
+## 📸 Screenshots
+
+1. The ChimeraCloset home page.
+2. The mood-selection interface.
+<img width="1920" height="1080" alt="Screenshot (198)" src="https://github.com/user-attachments/assets/7ce3e55a-50d2-4614-9f2a-5ed17afc40af" />
+
+3. A generated outfit with weather information.
+   <img width="1920" height="1080" alt="Screenshot (199)" src="https://github.com/user-attachments/assets/6e276c66-e31e-4596-b5d0-9f40f3d52145" />
+   <img width="1920" height="1080" alt="Screenshot (200)" src="https://github.com/user-attachments/assets/9fb36579-b1fb-49c0-a9d6-294c50bb0206" />
+
+
+5. The clothing catalog.
+   <img width="1920" height="1080" alt="Screenshot (201)" src="https://github.com/user-attachments/assets/939373af-4e20-408b-899f-d3f24d0bf4e2" />
+   <img width="1920" height="1080" alt="Screenshot (202)" src="https://github.com/user-attachments/assets/50a0f990-35f6-4648-9f17-29ad9c00a2c1" />
+   <img width="1920" height="1080" alt="Screenshot (203)" src="https://github.com/user-attachments/assets/ca9f1d1a-f3f1-40f6-8e29-d9ee36d0ba2d" />
+   <img width="1920" height="1080" alt="Screenshot (204)" src="https://github.com/user-attachments/assets/c8328120-01ad-4e34-80fe-601960493371" />
+   <img width="1920" height="1080" alt="Screenshot (205)" src="https://github.com/user-attachments/assets/94909adc-9b3d-4c4a-bed5-0a3434c4f1ed" />
+
+---
+
+**Built with Kiro's Spec-Driven Development workflow** ⚡
+
+**Project:** ChimeraCloset  
+**Hackathon:** Kiroween 2026  
+**Category:** Frankenstein  
+**Year:** 2026
