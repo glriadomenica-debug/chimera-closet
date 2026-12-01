@@ -40,3 +40,6 @@ Thumbs.db
 
 # Keep Kiro artifacts
 !.kiro/
+
+.vercel
+.env*
